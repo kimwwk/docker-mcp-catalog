@@ -1,21 +1,19 @@
 services:
   mcp-gateway:
-    image: docker/mcp-gateway:latest
+    image: kimwwk/mcp-gateway-fix:latest
     container_name: mcp-gateway
-    restart: unless-stopped
+    command:
+      - --port=8811
+      - --transport=streaming
+      - --servers=pinecone,context7,duckduckgo
+      - --secrets=/run/secrets/mcp_secret
     ports:
       - "8811:8811"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-    command:
-      - "--port=8811"
-      - "--transport=streaming"
-      - "--secrets=/run/secrets/mcp_secrets:/.env"
     secrets:
-      - mcp_secrets
-    environment:
-      - TZ=UTC
+      - mcp_secret
 
 secrets:
-  mcp_secrets:
+  mcp_secret:
     file: ./secrets.env

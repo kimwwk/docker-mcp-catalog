@@ -1,2 +1,8 @@
 # Claude Code settings
 .claude/
+
+# Secrets
+secrets.env
+
+# Source code (forked repo)
+mcp-gateway-fix/
